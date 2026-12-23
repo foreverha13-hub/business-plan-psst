@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0E2350">
+<title>2027 PSST 사업계획서 작성기 — 예비창업패키지·초창패·소상공인 표준 초안 &amp; 손익분기점 계산기</title>
+<meta name="description" content="예비창업패키지·초기창업패키지·소상공인 지원사업용 PSST 사업계획서 초안을 질문에 답하듯 쉽게 쓰고, 자금·손익분기점(BEP)을 계산하고, AI 프롬프트로 다듬어 PDF·마크다운으로 내보내는 무료 웹앱. 설치 없음, 서버 전송 없음.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 PSST 사업계획서 작성기 — 표준 초안 &amp; 손익분기점 계산기">
+<meta property="og:description" content="예비창업패키지·초창패·소상공인 PSST 초안을 쉽게 작성하고 자금·BEP를 계산해 PDF·마크다운으로 저장하세요. 무료, 설치 없음, 입력값은 내 브라우저에만 저장.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2350'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EPS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">무료 도구 · 설치 없음 · <b>입력값은 내 브라우저에만 저장</b></p>
+    <h1>2027 PSST 사업계획서 작성기</h1>
+    <p class="hero-sub">예비창업패키지·초창패·소상공인 표준 초안 &amp; 손익분기점 계산기<br class="only-desktop"> — 질문에 답하듯 쓰면 PSST 초안, 자금·BEP 계산, AI 프롬프트, PDF·마크다운까지 한 번에.</p>
+    <ul class="hero-chips" aria-label="핵심 안내">
+      <li>비용 <b>0원</b> · 외부 AI API 호출 없음</li>
+      <li>자료는 <b>이 브라우저(localStorage)</b>에만 자동 저장</li>
+      <li>기준일 <b>2026.12.23</b> · 숫자는 <b>예시 기본값</b>, 공고문 확인 필수</li>
+    </ul>
+    <div class="hero-actions">
+      <span class="save-badge" id="save-status" role="status" aria-live="polite">자동 저장 켜짐</span>
+      <button id="reset-btn" class="ghost-btn" type="button">↺ 처음부터 다시 쓰기</button>
+    </div>
+  </div>
+</header>
+
+<section class="steps-wrap" aria-label="진행 단계와 작성 완성도">
+  <div class="wrap">
+    <ol class="steps" id="steps-bar">
+      <li>
+        <button type="button" class="step-btn active" id="step-1" data-tab="1" aria-current="step">
+          <span class="step-num">1</span>
+          <span class="step-text"><b>초안 작성</b><small>질문에 답하듯 PSST 채우기</small></span>
+          <span class="step-check" aria-hidden="true">✓</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="step-btn" id="step-2" data-tab="2">
+          <span class="step-num">2</span>
+          <span class="step-text"><b>자금 계산</b><small>사업비 비율 · BEP · 회수 개월</small></span>
+          <span class="step-check" aria-hidden="true">✓</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="step-btn" id="step-3" data-tab="3">
+          <span class="step-num">3</span>
+          <span class="step-text"><b>AI 다듬기</b><small>맞춤 프롬프트 복사</small></span>
+          <span class="step-check" aria-hidden="true">✓</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="step-btn" id="step-4" data-tab="4">
+          <span class="step-num">4</span>
+          <span class="step-text"><b>복사 · PDF</b><small>미리보기 · 인쇄 · 저장</small></span>
+          <span class="step-check" aria-hidden="true">✓</span>
+        </button>
+      </li>
+    </ol>
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span>작성 완성도</span>
+        <b id="progress-pct">0%</b>
+      </div>
+      <div class="progress" id="progress" role="progressbar" aria-label="작성 완성도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="progress-note" id="progress-note">12개 항목 중 0개 입력 완료</p>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs-wrap" aria-label="작성 단계 선택">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="4단계 탭">
+      <button class="tab active" id="tab-1" role="tab" aria-selected="true" aria-controls="panel-1" data-tab="1" type="button">
+        <span class="tab-num">1</span><span class="tab-label">PSST<br class="only-mobile"> 초안 작성</span>
+      </button>
+      <button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" data-tab="2" type="button" tabindex="-1">
+        <span class="tab-num">2</span><span class="tab-label">자금·손익<br class="only-mobile"> 계산기</span>
+      </button>
+      <button class="tab" id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" data-tab="3" type="button" tabindex="-1">
+        <span class="tab-num">3</span><span class="tab-label">맞춤 AI<br class="only-mobile"> 프롬프트</span>
+      </button>
+      <button class="tab" id="tab-4" role="tab" aria-selected="false" aria-controls="panel-4" data-tab="4" type="button" tabindex="-1">
+        <span class="tab-num">4</span><span class="tab-label">미리보기<br class="only-mobile"> · 내보내기</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+  <!-- ===================== 탭 1 · PSST 초안 작성 ===================== -->
+  <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+
+    <div class="card sample-bar">
+      <div class="sample-head">
+        <div>
+          <h2 class="card-title">업종별 완성 예시로 시작하기 <small>(1클릭 채우기)</small></h2>
+          <p class="sample-sub">버튼을 누르면 사업명·PSST 초안·자금 수치가 한 번에 채워져요. 마음 놓고 고쳐 써도 되고, 언제든 다시 누르면 예시로 돌아와요.</p>
+        </div>
+        <button class="ghost-btn sm" id="reset-btn-2" type="button">↺ 모두 지우고 처음으로</button>
+      </div>
+      <div class="sample-btns" role="group" aria-label="업종별 샘플 채우기 3종">
+        <button type="button" class="sample-btn active" id="sample-cafe" data-sample="cafe">
+          <span class="sb-emoji" aria-hidden="true">☕</span>
+          <span class="sb-text"><b>동네 카페·소상공인</b><small>오후의 온도 · 소상공인 지원</small></span>
+        </button>
+        <button type="button" class="sample-btn" id="sample-saas" data-sample="saas">
+          <span class="sb-emoji" aria-hidden="true">🤖</span>
+          <span class="sb-text"><b>AI/SaaS 웹서비스</b><small>메모클리어 · 예비창업패키지</small></span>
+        </button>
+        <button type="button" class="sample-btn" id="sample-commerce" data-sample="commerce">
+          <span class="sb-emoji" aria-hidden="true">🛍️</span>
+          <span class="sb-text"><b>이커머스·브랜드</b><small>멍테이블 · 초기창업패키지</small></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="card inputs" id="psst-meta">
+        <h2 class="card-title">기본 정보 <small>(4개)</small></h2>
+
+        <div class="field">
+          <label for="f-name">Q. 아이템(사업) 이름이 뭔가요?</label>
+          <div class="input-wrap txt">
+            <input id="f-name" type="text" autocomplete="off" placeholder="예: 오후의 온도 (저당 수제 디저트 카페)">
+          </div>
+          <p class="hint">심사위원이 처음 보는 이름이에요. 무엇을 하는 곳인지 떠오르는 짧은 이름이 좋아요.</p>
+        </div>
+
+        <div class="field">
+          <label for="f-oneliner">Q. 한 줄로 소개해 주세요 <small>(누구에게 · 어떤 혜택)</small></label>
+          <div class="input-wrap txt">
+            <input id="f-oneliner" type="text" autocomplete="off" placeholder="예: 직장인에게 당 걱정 없는 오후 3시 디저트를 4,500원에">
+          </div>
+          <p class="hint">공식 양식의 ‘창업 아이템 개요(요약)’ 첫 문장으로 쓰여요.</p>
+        </div>
+
+        <div class="field">
+          <label for="f-industry">Q. 업종은 무엇인가요?</label>
+          <select id="f-industry" class="select">
+            <option value="">— 골라 주세요 —</option>
+            <option value="외식·카페">외식·카페</option>
+            <option value="소매·이커머스">소매·이커머스</option>
+            <option value="제조·제품">제조·제품</option>
+            <option value="IT·SaaS·앱">IT·SaaS·앱</option>
+            <option value="콘텐츠·교육">콘텐츠·교육</option>
+            <option value="뷰티·생활서비스">뷰티·생활서비스</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-goal">Q. 목표로 하는 지원사업은 무엇인가요?</label>
+          <select id="f-goal" class="select" data-bind="goal">
+            <option value="pre">예비창업패키지 (사업자등록 전 예비창업자)</option>
+            <option value="early">초기창업패키지 (창업 3년 이내)</option>
+            <option value="sme">소상공인·지역 지원사업</option>
+            <option value="unknown">아직 모름 · 직접 정하기</option>
+          </select>
+          <p class="hint" id="goal-hint">고르면 2번 탭의 자부담 기준(예시 기본값)이 함께 바뀌어요. <b>실제 비율은 공고문 확인 필수!</b></p>
+        </div>
+
+        <p class="privacy-note">🔒 입력한 내용은 이 브라우저에만 자동 저장돼요. 서버로 보내지 않아요.</p>
+      </div>
+
+      <div class="results" id="psst-form">
+        <article class="card psst-sec" id="sec-p">
+          <div class="psst-head">
+            <span class="psst-letter l-p" aria-hidden="true">P</span>
+            <div class="psst-title">
+              <h3>1. 문제 인식 <small>(Problem)</small></h3>
+              <p class="psst-desc">어떤 문제를 아는지, 왜 이 아이템이 필요한지 써요. <span class="official">공식 양식: 국내외 시장 현황 및 문제점 · 아이템의 필요성</span></p>
+            </div>
+            <span class="sec-count" id="count-p">0/2</span>
+          </div>
+          <div class="field">
+            <label for="f-p1">Q1. 누가, 어떤 상황에서 얼마나 불편한가요? <small>— 고객의 하소연을 그대로 적어 보세요</small></label>
+            <textarea id="f-p1" rows="4" placeholder="예: 직장인 12명 인터뷰 — 오후 3시만 되면 졸음이 오는데 주변 카페 디저트는 8,000원이 넘고 당도 높아요."></textarea>
+            <div class="ta-foot"><span class="hint">인원·횟수·금액 같은 숫자와 인터뷰 날짜를 넣으면 설득력이 올라가요.</span><span class="char-count" id="cc-p1">0자</span></div>
+          </div>
+          <div class="field">
+            <label for="f-p2">Q2. 왜 지금 이 아이템이 필요한가요? <small>— 확인할 수 있는 근거와 함께</small></label>
+            <textarea id="f-p2" rows="4" placeholder="예: 인터뷰 12명 중 9명이 오후 3시에 간식을 찾았어요(2026.11). 통계 출처는 ○○연도 ○○보고서로 보완할 예정이에요."></textarea>
+            <div class="ta-foot"><span class="hint">통계는 <b>출처·기준 연도</b>를 꼭 적어요. 기억이 불확실하면 지어내지 말고 ‘확인 필요’로 표시하세요.</span><span class="char-count" id="cc-p2">0자</span></div>
+          </div>
+        </article>
+
+        <article class="card psst-sec" id="sec-s1">
+          <div class="psst-head">
+            <span class="psst-letter l-s" aria-hidden="true">S</span>
+            <div class="psst-title">
+              <h3>2. 실현 가능성 <small>(Solution)</small></h3>
+              <p class="psst-desc">협약 기간 안에 무엇을 어떻게 만들지, 다른 것보다 나은 점이 뭔지 써요. <span class="official">공식 양식: 개발·구체화 계획 · 차별성 및 경쟁력 확보 전략 · 정부지원사업비 집행계획</span></p>
+            </div>
+            <span class="sec-count" id="count-s">0/2</span>
+          </div>
+          <div class="field">
+            <label for="f-s1">Q3. 어떻게 만들고 출시할 건가요? <small>— 협약 기간(보통 8개월 이내) 안에 할 일</small></label>
+            <textarea id="f-s1" rows="4" placeholder="예: 1~4개월 시제품 3종 완성 → 5~6개월 테스트 판매 → 7~8개월 온라인 등록. 순서와 시기를 적어요."></textarea>
+            <div class="ta-foot"><span class="hint">‘무엇을 · 언제까지’ 순서대로 쓰면 일정표로 옮기기 쉬워요.</span><span class="char-count" id="cc-s1">0자</span></div>
+          </div>
+          <div class="field">
+            <label for="f-s2">Q4. 다른 것과 뭐가 다른가요? <small>— 경쟁 제품·기존 방식보다 나은 점</small></label>
+            <textarea id="f-s2" rows="4" placeholder="예: 같은 가격대 대형 카페 디저트보다 당을 30% 줄였고, 오후 3시 한정 세트로 재방문을 만듭니다."></textarea>
+            <div class="ta-foot"><span class="hint">경쟁 제품 2~3개와 가격·기능·채널을 비교해 보세요.</span><span class="char-count" id="cc-s2">0자</span></div>
+          </div>
+        </article>
+
+        <article class="card psst-sec" id="sec-s2">
+          <div class="psst-head">
+            <span class="psst-letter l-s" aria-hidden="true">S</span>
+            <div class="psst-title">
+              <h3>3. 성장전략 <small>(Scale-up)</small></h3>
+              <p class="psst-desc">어떻게 돈을 벌고, 어떻게 더 키울지 써요. <span class="official">공식 양식: 경쟁사 분석 · 목표 시장 진입 전략 · 비즈니스 모델(수익화 모델) · 투자유치 전략 · 전체 사업단계 일정표 · 사회적 가치 도입계획</span></p>
+            </div>
+            <span class="sec-count" id="count-s2">0/2</span>
+          </div>
+          <div class="field">
+            <label for="f-s3">Q5. 어떻게 돈을 버나요? <small>— 누가 · 얼마에 · 언제마다 내나요</small></label>
+            <textarea id="f-s3" rows="4" placeholder="예: 객단가 6,500원에 1잔·1조각씩 팔고, 월 1,600건(하루 약 55건)이 목표예요."></textarea>
+            <div class="ta-foot"><span class="hint">2번 탭의 객단가·예상 판매량과 같은 숫자로 맞추면 서류가 서로 어긋나지 않아요.</span><span class="char-count" id="cc-s3">0자</span></div>
+          </div>
+          <div class="field">
+            <label for="f-s4">Q6. 어떻게 더 키울 건가요? <small>— 판로·마케팅·투자·사회적 가치</small></label>
+            <textarea id="f-s4" rows="4" placeholder="예: 6개월 차 사무실 정기 배달 추가 → 2년 차 2호점·온라인 판매. 남는 재료는 푸드뱅크와 연계."></textarea>
+            <div class="ta-foot"><span class="hint">‘시장 규모’를 쓸 때는 <b>TAM/SAM/SOM</b> = 전체 시장 / 우리가 노릴 시장 / 실제로 팔 수 있는 시장 크기로 나눠 쓰면 좋아요.</span><span class="char-count" id="cc-s4">0자</span></div>
+          </div>
+        </article>
+
+        <article class="card psst-sec" id="sec-t">
+          <div class="psst-head">
+            <span class="psst-letter l-t" aria-hidden="true">T</span>
+            <div class="psst-title">
+              <h3>4. 팀 구성 <small>(Team)</small></h3>
+              <p class="psst-desc">나와 함께할 사람이 이 일을 할 수 있는 이유를 써요. <span class="official">공식 양식: 대표자 보유 역량 · 팀 구성(안) · 협력 기관 현황 및 협업 방안</span></p>
+            </div>
+            <span class="sec-count" id="count-t">0/2</span>
+          </div>
+          <div class="field">
+            <label for="f-t1">Q7. 대표(나)는 무엇을 잘하나요? <small>— 경력·기술·경험·교육 이수</small></label>
+            <textarea id="f-t1" rows="4" placeholder="예: 동네 베이커리 4년·카페 2년 근무, 저당 디저트 과정 수료, 상권 사장님 네트워크 보유."></textarea>
+            <div class="ta-foot"><span class="hint">‘창업 아이템을 만들 수 있는 능력’이 드러나게 써요. 정부지원사업 수행 이력·수상도 여기에.</span><span class="char-count" id="cc-t1">0자</span></div>
+          </div>
+          <div class="field">
+            <label for="f-t2">Q8. 함께할 팀원·협력사가 있나요? <small>— 없으면 채용·협력 계획이라도</small></label>
+            <textarea id="f-t2" rows="4" placeholder="예: 3개월 차 주방 보조 1명 시간제 채용 예정. 지역 농산물 직거래처 1곳과 원재료 협력."></textarea>
+            <div class="ta-foot"><span class="hint">아직 없는 사람은 ‘예정(몇 개월 차)’으로 적어요. 채용 예정 인력도 평가 대상이에요.</span><span class="char-count" id="cc-t2">0자</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <aside class="tab-cta" aria-label="이 화면과 함께 보면 좋은 자료">
+      <a class="cta-card" href="https://kmong.com/gig/936313" target="_blank" rel="noopener">
+        <span class="cta-kicker">크몽 · 판매 중</span>
+        <b>복붙해서 바로 쓰는 AI 프롬프트 실전 팩 100선</b>
+        <span class="cta-sub">PSST 초안 다듬을 프롬프트 더 보기 · 19,000원 →</span>
+      </a>
+      <a class="cta-card" href="https://link.coupang.com/a/jGzh44Jw5Y" target="_blank" rel="noopener nofollow sponsored">
+        <span class="cta-kicker">쿠팡 파트너스</span>
+        <b>2단 접이식 노트북 거치대</b>
+        <span class="cta-sub">집에서 사업계획서 쓸 때 화면 높이 맞추기 →</span>
+      </a>
+      <p class="disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </aside>
+  </section>
+
+  <!-- ===================== 탭 2 · 자금·손익(BEP) 계산기 ===================== -->
+  <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+    <div class="layout">
+      <div class="card inputs">
+        <h2 class="card-title">자금·손익 입력</h2>
+        <p class="hint form-lead">원 단위로 적어 주세요. 비워 두면 0원으로 계산하고, 음수는 0원으로 바꿔 계산해요.</p>
+
+        <fieldset class="group">
+          <legend>① 총 사업비 <small>(정부 지원 + 내 돈)</small></legend>
+          <div class="field">
+            <label for="f-goal-2">Q. 목표 지원사업은 무엇인가요?</label>
+            <select id="f-goal-2" class="select" data-bind="goal">
+              <option value="pre">예비창업패키지 (예비창업자)</option>
+              <option value="early">초기창업패키지 (창업 3년 이내)</option>
+              <option value="sme">소상공인·지역 지원사업</option>
+              <option value="unknown">아직 모름 · 직접 정하기</option>
+            </select>
+            <p class="hint">고르면 아래 자부담 기준(예시 기본값)이 함께 바뀌어요.</p>
+          </div>
+          <div class="field">
+            <label for="f-gov">Q. 정부지원금은 얼마인가요? <small>(공고에서 받을 지원금)</small></label>
+            <div class="input-wrap"><input id="f-gov" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 20,000,000"><span class="suffix">원</span></div>
+          </div>
+          <div class="field">
+            <label for="f-cash">Q. 자부담 현금은 얼마인가요? <small>(내 통장에서 내는 돈)</small></label>
+            <div class="input-wrap"><input id="f-cash" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 6,000,000"><span class="suffix">원</span></div>
+          </div>
+          <div class="field">
+            <label for="f-inkind">Q. 자부담 현물은 얼마인가요? <small>(돈 대신 인건비·임차료·장비)</small></label>
+            <div class="input-wrap"><input id="f-inkind" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 4,000,000"><span class="suffix">원</span></div>
+            <p class="hint"><b>현물이란?</b> 돈을 내는 대신 대표 인건비·사무실 임차료·가진 장비처럼 ‘일이나 물건’으로 보태는 몫이에요. 공고마다 인정 범위와 한도가 달라요.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-minself">최소 자부담 비율 <small>(예시 기준)</small></label>
+              <div class="input-wrap sm"><input id="f-minself" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 30"><span class="suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="f-mincash">현금 최소 비율 <small>(예시 기준)</small></label>
+              <div class="input-wrap sm"><input id="f-mincash" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 10"><span class="suffix">%</span></div>
+            </div>
+          </div>
+          <p class="hint" id="ratio-base-note">기준을 불러오는 중…</p>
+          <p class="hint">비율 기준은 <b>예시 기본값</b>이에요. 고친 뒤에는 ‘직접 입력’으로 표시돼요. <b>실제 비율은 해당 연도 공식 공고문을 꼭 확인하세요.</b></p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>② 세부 집행 계획 <small>(어디에 쓸까요?)</small></legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-labor">인건비 <small>(직원 급여)</small></label>
+              <div class="input-wrap sm"><input id="f-labor" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="suffix">원</span></div>
+            </div>
+            <div class="field">
+              <label for="f-dev">개발·외주 <small>(제작·용역)</small></label>
+              <div class="input-wrap sm"><input id="f-dev" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="suffix">원</span></div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-marketing">마케팅 <small>(광고·홍보)</small></label>
+              <div class="input-wrap sm"><input id="f-marketing" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="suffix">원</span></div>
+            </div>
+            <div class="field">
+              <label for="f-material">재료비 <small>(원재료·부자재)</small></label>
+              <div class="input-wrap sm"><input id="f-material" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="suffix">원</span></div>
+            </div>
+          </div>
+          <p class="hint">네 항목 합계가 ① 총 사업비와 같아야 해요. 다르면 결과 카드에서 차이를 바로 알려 드려요.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>③ 한 달 손익 <small>(얼마에 팔고, 얼마가 드나요?)</small></legend>
+          <div class="field">
+            <label for="f-price">Q. 객단가(한 건당 판매 가격)는 얼마인가요?</label>
+            <div class="input-wrap"><input id="f-price" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 6,500"><span class="suffix">원</span></div>
+          </div>
+          <div class="field">
+            <label for="f-var">Q. 한 건 팔 때마다 드는 돈(변동비)은 얼마인가요? <small>(재료·수수료 등)</small></label>
+            <div class="input-wrap"><input id="f-var" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 2,100"><span class="suffix">원</span></div>
+          </div>
+          <div class="field">
+            <label for="f-fixed">Q. 안 팔아도 매달 나가는 돈(고정비)은 얼마인가요? <small>(임차료·급여·구독료)</small></label>
+            <div class="input-wrap"><input id="f-fixed" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 3,800,000"><span class="suffix">원</span></div>
+          </div>
+          <div class="field">
+            <label for="f-qty">Q. 한 달에 몇 건이나 팔릴까요? <small>(예상 판매량)</small></label>
+            <div class="input-wrap"><input id="f-qty" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1,600"><span class="suffix">건</span></div>
+          </div>
+          <div class="field">
+            <label for="f-extra">Q. 자부담 현금 말고 먼저 쓴 돈이 있나요? <small>(기타 초기비용 · 선택)</small></label>
+            <div class="input-wrap"><input id="f-extra" type="text" inputmode="numeric" autocomplete="off" placeholder="없으면 0"><span class="suffix">원</span></div>
+            <p class="hint">법인 설립비·보증금처럼 <b>내 돈으로 먼저 나간 비용</b>이에요. 자부담 현금과 합쳐 ‘회수 대상’이 돼요.</p>
+          </div>
+          <p class="hint"><b>BEP(손익분기점)란?</b> 한 달에 이만큼 팔면 손해도 이익도 아닌 ‘본전’이 되는 판매량이에요. <b>공헌이익</b>은 한 건 팔 때 남는 돈(객단가 − 변동비)이에요.</p>
+        </fieldset>
+
+        <p class="privacy-note">🔒 입력한 금액은 이 브라우저에만 저장돼요. 서버로 보내지 않아요.</p>
+      </div>
+
+      <div class="results" id="t2-results" aria-live="polite"></div>
+    </div>
+
+    <aside class="tab-cta" aria-label="이 화면과 함께 보면 좋은 자료">
+      <a class="cta-card" href="https://www.latpeed.com/products/BzIF7" target="_blank" rel="noopener">
+        <span class="cta-kicker">래피드 · AI 머니노트</span>
+        <b>N잡 부업 정산 &amp; 마진계산 올인원 엑셀 템플릿</b>
+        <span class="cta-sub">사업비·손익표를 엑셀로 같이 관리 · 17,000원 →</span>
+      </a>
+      <a class="cta-card" href="https://link.coupang.com/a/jGzgmhISZw" target="_blank" rel="noopener nofollow sponsored">
+        <span class="cta-kicker">쿠팡 파트너스</span>
+        <b>2027 인덱스 탁상 캘린더</b>
+        <span class="cta-sub">공고 일정·협약 기간을 책상에 펼쳐 놓기 →</span>
+      </a>
+      <p class="disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </aside>
+  </section>
+
+  <!-- ===================== 탭 3 · 맞춤 AI 프롬프트 ===================== -->
+  <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+    <div class="card prompt-intro">
+      <h2 class="card-title">복사해서 ChatGPT · Claude · Gemini에 붙여넣기만 하세요</h2>
+      <p class="prompt-lead">이 탭은 <b>외부 AI API를 부르지 않아요(요금 0원)</b>. 1·2번 탭에서 적은 사업명·PSST 초안·예산·BEP 수치를 그대로 넣어 <b>심사위원 관점의 맞춤 프롬프트 9종</b>을 만들었어요.</p>
+      <ol class="prompt-how">
+        <li><b>1</b> 아래에서 원하는 프롬프트의 <b>복사</b> 버튼을 눌러요.</li>
+        <li><b>2</b> 쓰고 있는 AI 챗(ChatGPT·Claude·Gemini 등)에 붙여넣고 보내요.</li>
+        <li><b>3</b> AI가 준 답 중 사실 확인이 끝난 문장만 내 초안에 반영해요.</li>
+      </ol>
+      <p class="note-box">AI는 통계·인터뷰 수치를 그럴듯하게 지어낼 수 있어요. 프롬프트에 ‘지어내지 말고 [확인 필요]로 표시’라고 넣어 두었지만, <b>반영 전에 출처를 꼭 확인</b>하세요. 과장·합격 보장 표현은 쓰지 마세요.</p>
+    </div>
+
+    <div id="prompt-list" class="prompt-list"></div>
+
+    <aside class="tab-cta" aria-label="이 화면과 함께 보면 좋은 자료">
+      <a class="cta-card" href="https://www.latpeed.com/products/7Svqd" target="_blank" rel="noopener">
+        <span class="cta-kicker">래피드 · AI 머니노트</span>
+        <b>복붙해서 바로 쓰는 AI 프롬프트 실전 팩 100선</b>
+        <span class="cta-sub">부업·글쓰기·정리까지 쓰는 프롬프트 100선 · 19,000원 →</span>
+      </a>
+      <a class="cta-card" href="https://link.coupang.com/a/jGzh44Jw5Y" target="_blank" rel="noopener nofollow sponsored">
+        <span class="cta-kicker">쿠팡 파트너스</span>
+        <b>2단 접이식 노트북 거치대</b>
+        <span class="cta-sub">AI와 오래 작업할 때 목·눈 높이 맞추기 →</span>
+      </a>
+      <p class="disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </aside>
+  </section>
+
+  <!-- ===================== 탭 4 · 미리보기·내보내기 ===================== -->
+  <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+    <div class="card doc-actions no-print">
+      <h2 class="card-title">미리보기 · 내보내기</h2>
+      <p class="doc-lead">아래 A4 문서 모양은 실제 인쇄·PDF 저장 결과와 거의 같아요. 세 가지 방법 중 편한 걸 고르세요.</p>
+      <div class="action-btns">
+        <button type="button" class="act-btn primary" id="btn-print">🖨️ PDF로 인쇄 · 저장</button>
+        <button type="button" class="act-btn" id="btn-md-copy">📋 마크다운 전체 복사</button>
+        <button type="button" class="act-btn" id="btn-md-download">⬇️ .md 파일 다운로드</button>
+      </div>
+      <ul class="action-hints">
+        <li><b>PDF</b>: 인쇄 창이 열리면 대상에서 <b>‘PDF로 저장’</b>을 고르세요. 용지는 A4로 맞춰져 있어요.</li>
+        <li><b>마크다운</b>: 노션·구글 문서·메모장에 붙여넣으면 제목과 목록이 그대로 살아요.</li>
+        <li id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></li>
+      </ul>
+    </div>
+
+    <div class="preview-wrap">
+      <article id="print-doc" class="doc" aria-label="사업계획서 A4 미리보기"></article>
+    </div>
+
+    <aside class="tab-cta no-print" aria-label="이 화면과 함께 보면 좋은 자료">
+      <a class="cta-card" href="https://kmong.com/gig/938053" target="_blank" rel="noopener">
+        <span class="cta-kicker">크몽 · 판매 중</span>
+        <b>N잡 부업 정산 마진 계산 올인원 엑셀 템플릿</b>
+        <span class="cta-sub">매출·비용·세금 예비비까지 5시트 · 17,000원 →</span>
+      </a>
+      <a class="cta-card" href="https://link.coupang.com/a/jGzgmhISZw" target="_blank" rel="noopener nofollow sponsored">
+        <span class="cta-kicker">쿠팡 파트너스</span>
+        <b>2027 인덱스 탁상 캘린더</b>
+        <span class="cta-sub">제출 마감·발표 일정을 한눈에 →</span>
+      </a>
+      <p class="disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </aside>
+  </section>
+
+  <!-- ===================== 공통 추천 · 수익화 ===================== -->
+  <!-- [수익화 확장 · Google AdSense] 결과 아래 공통 추천 섹션 바로 위: AdSense 승인 후 광고 단위(<ins class="adsbygoogle">)를 이 자리에 넣으세요. README 참고. -->
+  <section class="monetize" aria-label="함께 보면 좋은 자료">
+    <div class="card promo">
+      <div class="promo-head">
+        <span class="promo-kicker">사업계획서 · 부업 자료</span>
+        <h2 class="promo-title">같이 보면 좋은 디지털 자료</h2>
+      </div>
+      <!-- [수익화 확장 · 새 디지털 키트] 6호 ‘2027 PSST 사업계획서 실전 가이드 키트’ 출시 후 아래 promo-list 맨 위에 추가 -->
+      <ul class="promo-list">
+        <li>
+          <a class="promo-link" href="https://www.latpeed.com/products/BzIF7" target="_blank" rel="noopener">
+            <span class="promo-badge">추천</span>
+            <span class="promo-text"><b>N잡 부업 정산 &amp; 마진계산 올인원 엑셀 템플릿</b><span>매출·비용·세금 예비비 5시트 · 17,000원 · 래피드</span></span>
+            <span class="promo-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="promo-link" href="https://www.latpeed.com/products/7Svqd" target="_blank" rel="noopener">
+            <span class="promo-badge alt">추천</span>
+            <span class="promo-text"><b>복붙해서 바로 쓰는 AI 프롬프트 실전 팩 100선</b><span>글쓰기·정리·아이디어 프롬프트 100선 · 19,000원 · 래피드</span></span>
+            <span class="promo-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="promo-link" href="https://kmong.com/gig/935202" target="_blank" rel="noopener">
+            <span class="promo-badge km">크몽</span>
+            <span class="promo-text"><b>AI OGQ 이모티콘 제작부터 심사 통과 실전 가이드</b><span>이모티콘 제작·심사 준비 전자책 · 15,000원</span></span>
+            <span class="promo-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="promo-link" href="https://kmong.com/gig/936313" target="_blank" rel="noopener">
+            <span class="promo-badge km">크몽</span>
+            <span class="promo-text"><b>복붙해서 바로 쓰는 AI 프롬프트 실전 팩 100선</b><span>AI 프롬프트 전자책 + 복붙용 TXT·CSV · 19,000원</span></span>
+            <span class="promo-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="promo-link" href="https://kmong.com/gig/938053" target="_blank" rel="noopener">
+            <span class="promo-badge km">크몽</span>
+            <span class="promo-text"><b>N잡 부업 정산 마진 계산 올인원 엑셀 템플릿</b><span>플랫폼 마진계산기·매출장부 5시트 · 17,000원</span></span>
+            <span class="promo-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="promo-more">
+          래피드 더 보기 ·
+          <a href="https://www.latpeed.com/products/JbeM_" target="_blank" rel="noopener">AI OGQ 이모티콘 가이드</a> ·
+          <a href="https://www.latpeed.com/products/GBCyq" target="_blank" rel="noopener">30일 마케팅 캘린더 키트</a> ·
+          <a href="https://www.latpeed.com/products/zVjfd" target="_blank" rel="noopener">포켓몬 카드 시세 수집 키트</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card promo">
+      <div class="promo-head">
+        <span class="promo-kicker">무료 도구 · 바로가기</span>
+        <h2 class="promo-title">만든 사람의 다른 무료 계산기</h2>
+      </div>
+      <ul class="promo-list">
+        <li>
+          <a class="promo-link" href="https://foreverha13-hub.github.io/salary-tax-calc/" target="_blank" rel="noopener">
+            <span class="promo-badge alt">무료</span>
+            <span class="promo-text"><b>연말정산·2027 실수령액·카드 황금비율 계산기</b><span>월 실수령액 비교 · 환급 시뮬레이터 · 카드 25% 문턱</span></span>
+            <span class="promo-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="promo-link" href="https://foreverha13-hub.github.io/pokemon-card-price-Public-/" target="_blank" rel="noopener">
+            <span class="promo-badge alt">무료</span>
+            <span class="promo-text"><b>포켓몬 카드 시세 도감</b><span>글로벌 시세 원화 환산 · 한글판 참고가 · 세트 도감</span></span>
+            <span class="promo-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="promo-link" href="https://link.coupang.com/a/jGzgmhISZw" target="_blank" rel="noopener nofollow sponsored">
+            <span class="promo-badge alt">2027</span>
+            <span class="promo-text"><b>2027 인덱스 탁상 캘린더</b><span>접수·발표·협약 일정을 한눈에 · 쿠팡에서 보기</span></span>
+            <span class="promo-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="promo-link" href="https://link.coupang.com/a/jGzh44Jw5Y" target="_blank" rel="noopener nofollow sponsored">
+            <span class="promo-badge alt">책상</span>
+            <span class="promo-text"><b>2단 접이식 노트북 거치대</b><span>서류와 노트북을 오가며 작성할 때 · 쿠팡에서 보기</span></span>
+            <span class="promo-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+      <p class="disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 기준·출처 · 용어 풀이 ===================== -->
+  <section class="basis" id="basis" aria-label="기준과 출처, 용어 풀이">
+    <h2 class="basis-title">기준 · 출처 · 용어 풀이</h2>
+    <p class="basis-lead">아래 수치는 <b>2026년 공고 기준으로 확인한 참고 범위</b>이며 <b>예시 기본값</b>이에요. 지원사업·연도·지역마다 다르니, 2027년 공고문이 나오면 <b>반드시 공식 공고문의 양식과 자부담 비율을 확인</b>하세요.</p>
+
+    <div class="basis-grid">
+      <div class="basis-card">
+        <h3>PSST 양식 (공통)</h3>
+        <p>‘PSST’는 업계에서 부르는 약칭이에요. 공식 양식에는 항목명만 있어요: <b>1. 문제 인식(Problem) · 2. 실현 가능성(Solution) · 3. 성장전략(Scale-up) · 4. 팀 구성(Team)</b>.</p>
+        <p class="basis-src">지원 사업마다 전용 양식이 따로 있으니, 공고에 첨부된 양식을 쓰세요(다른 양식으로 내면 평가 대상에서 빠질 수 있어요).</p>
+      </div>
+      <div class="basis-card">
+        <h3>예비창업패키지 <span class="badge est">2026년 공고 기준</span></h3>
+        <p>대상: 사업자등록·법인 설립 전 예비창업자. 사업화 자금 <b>평균 4,000만원</b>(1단계 2,000만원 + 중간평가 후 50% 내외 추가), <b>총사업비 = 정부지원 100% · 자기부담 없음</b>, 협약기간 8개월 이내(6월~다음 해 1월).</p>
+        <p class="basis-src">중기부 2026 예비창업패키지 모집 공고(제2026-207호) · 창업진흥원 사업안내. 2027년은 공고 전이며 사업 통합·개편 보도가 있어 새 공고 확인이 꼭 필요해요.</p>
+      </div>
+      <div class="basis-card">
+        <h3>초기창업패키지(일반형) <span class="badge est">2026년 공고 기준</span></h3>
+        <p>대상: 창업 3년 이내 기업. 사업화 자금 <b>최대 1억원 · 평균 5,000만원</b>. 자기부담은 본점 소재지에 따라 <b>총사업비의 10%(특별지원)~30%(지방우대 비해당)</b> 이상, 그중 <b>현금 10% 이상</b>.</p>
+        <p class="basis-src">중기부 공고 제2026-38호 · 「중소기업창업 지원사업 통합관리지침」. 공고 예시: 정부지원금 1억원·자부담 30% 지역이면 총사업비 142,860천원(현금 14,290천원 + 현물 28,570천원) — 이 계산기와 같은 방식(만원 단위 올림)이에요.</p>
+      </div>
+      <div class="basis-card">
+        <h3>소상공인·지역 지원사업 <span class="badge est">예시</span></h3>
+        <p>사업마다 지원금·자부담이 크게 달라요. 예: 혁신소상공인 창업지원 사업화자금 최대 4,000만원, 소상공인 투자연계(LIPSⅡ) 정부지원금 70% 이하 + 자기부담 30% 이상(현금 10% 이상·현물 20% 이하), 소공인 스마트제조 국비 70%·자부담 30%.</p>
+        <p class="basis-src">「2026년도 중소벤처기업 지원사업」 · 2026 소상공인 투자연계(LIPS) 공고. 내 사업의 공고문에 적힌 비율을 직접 입력하세요.</p>
+      </div>
+      <div class="basis-card">
+        <h3>사업비 비목 (창업패키지 예시)</h3>
+        <p>재료비 · 외주용역비 · 기계장치 · 특허권 등 무형자산 취득비 · 인건비 · 지급수수료 · 여비 · 교육훈련비 · 광고선전비 9개. 이 계산기는 이해하기 쉽게 <b>인건비 / 개발·외주 / 마케팅 / 재료비</b> 4칸으로 묶었어요.</p>
+        <p class="basis-src">인건비는 신청자의 배우자·직계존비속에게 지급할 수 없어요. 세부 비목은 공고문 비목표를 따르세요.</p>
+      </div>
+      <div class="basis-card">
+        <h3>계산 방식 <span class="badge ok">검산 완료</span></h3>
+        <ul class="calc-list">
+          <li><b>총 사업비</b> = 정부지원금 + 자부담 현금 + 자부담 현물</li>
+          <li><b>자부담 비율</b> = (현금 + 현물) ÷ 총 사업비 · <b>현금 비율</b> = 현금 ÷ 총 사업비</li>
+          <li><b>최소 총사업비</b> = 정부지원금 ÷ (1 − 자부담 비율), <b>만원 단위 올림</b> (공고 예시와 같은 방식)</li>
+          <li><b>세부 집행 합계</b> = 인건비 + 개발·외주 + 마케팅 + 재료비 → 총 사업비와 차이 실시간 표시</li>
+          <li><b>공헌이익</b> = 객단가 − 건당 변동비 · <b>월 영업이익</b> = 월 매출 − 월 변동비 − 월 고정비</li>
+          <li><b>BEP 판매량</b> = ⌈월 고정비 ÷ 공헌이익⌉ (변동비 ≥ 객단가이면 ‘계산 불가’로 안내)</li>
+          <li><b>자금 회수 개월</b> = ⌈(자부담 현금 + 기타 초기비용) ÷ 월 영업이익⌉ (영업이익 0원 이하면 ‘회수 불가’)</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="card gloss">
+      <summary>쉬운 용어 풀이 보기 (PSST · BEP · 현물 · TAM/SAM/SOM …)</summary>
+      <dl class="gloss-list">
+        <div><dt>PSST</dt><dd>Problem(문제 인식) · Solution(실현 가능성) · Scale-up(성장전략) · Team(팀 구성)의 앞글자. 창업지원사업 사업계획서의 4대 항목이에요.</dd></div>
+        <div><dt>BEP (손익분기점)</dt><dd>손해도 이익도 아닌 ‘본전’이 되는 판매량. 월 고정비를 한 건당 남는 돈(공헌이익)으로 나눠 구해요.</dd></div>
+        <div><dt>공헌이익</dt><dd>한 건 팔 때 남는 돈 = 객단가 − 건당 변동비. 이 돈으로 고정비를 채우고, 남으면 이익이 돼요.</dd></div>
+        <div><dt>자부담</dt><dd>사업비 중 내가 내는 몫. ‘현금’은 통장에서 내는 돈, ‘현물’은 돈 대신 일·물건으로 보태는 몫이에요.</dd></div>
+        <div><dt>현물이란?</dt><dd>대표 인건비·사무실 임차료·보유 장비처럼 돈을 내는 대신 ‘일이나 물건’으로 보태는 자부담. 공고마다 인정 범위와 한도가 달라요.</dd></div>
+        <div><dt>TAM / SAM / SOM</dt><dd>시장 크기를 보는 3단계: TAM은 전체 시장, SAM은 우리가 노릴 수 있는 시장, SOM은 실제로 팔 수 있는 시장이에요.</dd></div>
+        <div><dt>MVP</dt><dd>Minimum Viable Product — 핵심 기능만 담아 빨리 내보는 첫 시제품이에요.</dd></div>
+        <div><dt>협약기간</dt><dd>정부지원금을 받아 사업을 수행하기로 약속한 기간. 창업패키지는 보통 8개월 이내예요.</dd></div>
+      </dl>
+    </details>
+
+    <details class="sources">
+      <summary>참고 자료 · 확인일 (2026-12-23)</summary>
+      <ul>
+        <li>창업진흥원(KISED) 사업안내 — 예비창업패키지 · 초기창업패키지</li>
+        <li>중소벤처기업부 공고 제2026-207호 「2026년 예비창업패키지 예비창업자 수정 모집공고(2차)」 · 제2026-143호(수정 공고)</li>
+        <li>중소벤처기업부 공고 제2026-38호 「2026년도 초기창업패키지(일반형) 창업기업 모집공고」 및 별첨 「중소기업창업 지원사업 통합관리지침」</li>
+        <li>중소벤처기업부 「2026년도 중소벤처기업 지원사업」 (혁신소상공인 창업지원 · 소공인 스마트제조 등)</li>
+        <li>「2026년 소상공인 투자연계 지원사업 립스(LIPS) 프로그램 소상공인 모집 공고」</li>
+        <li>각 지원사업의 2027년 공고문이 발표되면 그 내용이 이 안내보다 우선합니다.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-disclaimer"><b>비공식 · 면책 안내</b> — 중소벤처기업부·K-Startup 공식 서비스가 아니며, 작성된 초안과 추정 수치는 참고용입니다. 실제 공고별 양식·자부담 비율은 반드시 해당 연도 공식 공고문을 확인하세요.</p>
+    <p class="foot-disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>2027 PSST 사업계획서 작성기 · 입력값은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. · 기준일 2026-12-23</p>
+  </div>
+</footer>
+
+</body>
+</html>
