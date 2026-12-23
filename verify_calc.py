@@ -396,6 +396,9 @@ def main():
     rnd2 = add_bep("rounding_half_up", {"price": 3, "varCost": 1, "fixed": 1000, "qty": 10, "cash": 0, "extraInit": 0})
     # BEP 매출 = 1000*3/2 = 1500 정수, 반올림 없음 확인
     check("BEP 매출 정수 1,500", rnd2["bepRevenue"] == 1500, rnd2["bepRevenue"])
+    rnd3 = add_bep("rounding_half_boundary", {"price": 3, "varCost": 1, "fixed": 3, "qty": 1, "cash": 0, "extraInit": 0})
+    # BEP 매출 = 3*3/2 = 4.5 → 0.5를 위로 올려 5 (JS Math.round 와 동일)
+    check("BEP 매출 0.5 경계 반올림: 4.5 → 5 · BEP 판매량 2건", rnd3["bepRevenue"] == 5 and rnd3["bepQty"] == 2, (rnd3["bepRevenue"], rnd3["bepQty"]))
 
     # parseNum 반올림 규칙(0.5 위로)과 일치하는지: 소수 금액 반올림
     check("round_half_up(1234.5) = 1235", round_half_up(1234.5) == 1235)

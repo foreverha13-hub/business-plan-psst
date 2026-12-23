@@ -1174,6 +1174,37 @@
     "paybackStatus": "no_invest",
     "qtyVsBep": false
    }
+  },
+  {
+   "name": "rounding_half_boundary",
+   "input": {
+    "price": 3,
+    "varCost": 1,
+    "fixed": 3,
+    "qty": 1,
+    "cash": 0,
+    "extraInit": 0
+   },
+   "expect": {
+    "fixed": 3,
+    "price": 3,
+    "varCost": 1,
+    "qty": 1,
+    "monthlyRevenue": 3,
+    "monthlyVar": 1,
+    "monthlyTotalCost": 4,
+    "unitContribution": 2,
+    "monthlyContribution": 2,
+    "monthlyProfit": -1,
+    "contributionRate": 0.6666666666666666,
+    "bepQty": 2,
+    "bepRevenue": 5,
+    "status": "ok",
+    "initInvest": 0,
+    "paybackMonths": 0,
+    "paybackStatus": "no_invest",
+    "qtyVsBep": false
+   }
   }
  ],
  "ceil_cases": [
@@ -1256,5 +1287,5 @@
    "extraInit": 0
   }
  },
- "checks_passed": 443
+ "checks_passed": 451
 }
