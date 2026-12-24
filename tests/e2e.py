@@ -38,6 +38,7 @@ LATPEED_OK = {
     "https://www.latpeed.com/products/JbeM_",
     "https://www.latpeed.com/products/GBCyq",
     "https://www.latpeed.com/products/zVjfd",
+    "https://www.latpeed.com/products/mv6gS",
 }
 COUPANG_OK = {
     "https://link.coupang.com/a/jGzgmhISZw",
@@ -550,6 +551,16 @@ def main():
         check("외부 상품 링크 모두 새 창(target=_blank)", all(l["target"] == "_blank" for l in coupang + latpeed + kmong))
         check("무료 계산기 크로스 프로모션 링크 2종", CROSS_OK.issubset({l["href"] for l in cross}), sorted({l["href"] for l in cross}))
         check("검증 목록 밖의 임의 외부 링크 없음", len(other_ext) == 0, other_ext[:4])
+        SIX_URL = "https://www.latpeed.com/products/mv6gS"
+        promo_first = page.evaluate("""() => { const ul = document.querySelector('.monetize .promo-list'); return ul ? Array.from(ul.querySelectorAll('a.promo-link')).map(a => a.getAttribute('href')) : []; }""")
+        check("공통 추천 .promo-list 맨 위에 6호 키트(래피드 mv6gS) 카드", len(promo_first) > 0 and promo_first[0] == SIX_URL, promo_first[:3])
+        promo_top_txt = page.inner_text(".monetize .promo-list li:first-child")
+        check("공통 추천 6호 카드 문구: 29,000원 · PDF 55쪽 · 프롬프트 30종 · 엑셀 6시트 · 체크리스트 2종",
+              all(t in promo_top_txt for t in ("29,000원", "55쪽", "프롬프트 30종", "엑셀 6시트", "체크리스트 2종")), promo_top_txt)
+        six_texts = page.evaluate("""(u) => Array.from(document.querySelectorAll('a[href="' + u + '"]')).map(a => a.innerText).join(' ')""", SIX_URL)
+        check("6호 카드 문구에 금지·과장 표현 0건(합격 보장·100%·최고·유일·완벽·무조건)",
+              not any(w in six_texts for w in ("합격 보장", "100%", "최고", "유일", "완벽", "무조건")), six_texts[:200])
+        check("탭 3 안내문: 무료 프롬프트 9종 → 키트에서 30종으로 확장", "무료 프롬프트 9종으로 시작 → 키트에서 30종으로 확장" in page.text_content("#panel-3"))
         disc_vis = page.evaluate("(t) => Array.from(document.querySelectorAll('.disclosure')).filter(e => e.offsetParent !== null && e.innerText.includes(t)).length", DISCLOSURE)
         disc_all = page.evaluate("(t) => Array.from(document.querySelectorAll('.disclosure, .site-foot')).filter(e => e.innerText.includes(t)).length", DISCLOSURE)
         check("대가성 문구가 활성 탭 CTA에 보임", disc_vis >= 1, disc_vis)
@@ -564,6 +575,11 @@ def main():
             m = page.locator("#panel-%s .tab-cta a[href*='latpeed.com'], #panel-%s .tab-cta a[href*='kmong.com']" % (tab, tab)).count()
             d = page.locator("#panel-%s .tab-cta .disclosure" % tab).count()
             check("탭 %s 하단 CTA: 상품 1개 이상 · 쿠팡 %d개 · 대가성 문구" % (tab, n), n >= 1 and m >= 1 and d >= 1, (m, n, d))
+            feat = page.locator("#panel-%s .tab-cta a.cta-feature" % tab)
+            check("탭 %s 하단 6호 키트 대표 CTA 카드 → 래피드 mv6gS · 29,000원" % tab,
+                  feat.count() == 1 and feat.get_attribute("href") == SIX_URL and feat.get_attribute("target") == "_blank"
+                  and "2027 PSST 사업계획서 실전 가이드 엑셀 키트" in feat.inner_text() and "29,000원" in feat.inner_text(),
+                  feat.inner_text() if feat.count() else None)
 
         check("콘솔 error 0건(모바일)", len(m_bucket["console"]) == 0, m_bucket["console"][:4])
         check("pageerror 0건(모바일)", len(m_bucket["pageerrors"]) == 0, m_bucket["pageerrors"][:4])

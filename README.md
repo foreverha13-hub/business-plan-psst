@@ -85,7 +85,7 @@ python3 verify_calc.py
 - **손익(BEP) 21건**: 샘플 3종(카페 BEP 864건·회수 2개월 / SaaS 264건·1개월 / 이커머스 372건·7개월), **변동비 = 객단가(공헌이익 0·BEP null)**, **변동비 > 객단가(적자 구조)**, 객단가 0원, 전부 0원, 고정비 0원(BEP 0건), **영업이익 정확히 0원**, 적자지만 BEP 계산, 올림 경계(30.0003→31 / 999.999→1,000 / 나누어떨어짐 1,000), 회수 올림 경계(0.333→1 / 1.852→2 / 1.0000003→2 / 6,500,000→3), 판매량 0건, BEP 매출 반올림(2,610,989 · **0.5 경계 4.5→5**)
 - **ceilToManwon 7건** + 모든 출력 숫자가 **유한(finite)** 인지, NaN/Infinity 문자열이 없는지 재귀 검사
 
-### 2) Playwright(Chromium) E2E — `tests/e2e.py` (**129 / 129 통과**)
+### 2) Playwright(Chromium) E2E — `tests/e2e.py` (**137 / 137 통과**)
 로컬 정적 서버(`http.server`)를 띄워 **모바일 390×844 · 데스크톱 1280×800**에서 검증합니다.
 
 ```bash
@@ -102,7 +102,8 @@ PYTHONPATH=/workspace/.pylib python3 tests/e2e.py
 - 탭 3: 프롬프트 9종, 사업명·예산·BEP 수치 반영, NaN/undefined 0건, 복사 버튼 → “✓ 복사됨” + 클립보드 내용 일치, 초안 수정 → 즉시 반영
 - 탭 4: A4 미리보기 4장·표·면책, `@media print`에서 화면 UI 전부 숨김(hero·탭·단계·CTA·추천·푸터) + 문서만 표시, **Chromium `page.pdf()` A4 결과 10KB 이상 생성**, 마크다운 복사 내용·`.md` 다운로드(파일명·내용)
 - 탭 키보드(→) 이동, 모바일 4탭 모두 가로 넘침 없음, 데스크톱 2단 레이아웃
-- 수익화: 크몽 5개 링크 모두 검증된 3종(#935202·#936313·#938053), 래피드 7개 모두 판매 중 5종, 쿠팡 6개 모두 검증된 2종, rel `sponsored·noopener`, `target=_blank`, 대가성 문구 활성 탭·하단·푸터 노출, AdSense 스크립트 없음, 외부 스크립트·이미지 0개, 검증 목록 밖 외부 링크 0개
+- 수익화: 크몽 5개 링크 모두 검증된 3종(#935202·#936313·#938053), 래피드 12개 모두 판매 중 상품 링크 6종, 쿠팡 6개 모두 검증된 2종, rel `sponsored·noopener`, `target=_blank`, 대가성 문구 활성 탭·하단·푸터 노출, AdSense 스크립트 없음, 외부 스크립트·이미지 0개, 검증 목록 밖 외부 링크 0개
+- 6호 키트(래피드 `mv6gS`) 반영: 공통 추천 `.promo-list` 맨 위 카드(29,000원 · PDF 55쪽 · 프롬프트 30종 · 엑셀 6시트 · 체크리스트 2종), 탭 1~4 `.tab-cta` 대표 카드(`.cta-feature`) 4곳 모두 같은 링크, 탭 3 안내문(무료 9종 → 키트 30종), 6호 카드 문구 금지·과장 표현 0건
 - 콘솔 error 0 · pageerror 0 · warning 0 · **외부 네트워크 요청 0건**(모바일·데스크톱)
 
 ### 3) 스크린샷 (`preview/`)
@@ -128,9 +129,10 @@ PYTHONPATH=/workspace/.pylib python3 tests/e2e.py
 | 복붙해서 바로 쓰는 AI 프롬프트 실전 팩 100선 (#936313) | 19,000원 | https://kmong.com/gig/936313 | 탭 1 CTA · 공통 추천 |
 | N잡 부업 정산 마진 계산 올인원 엑셀 템플릿 (#938053) | 17,000원 | https://kmong.com/gig/938053 | 탭 4 CTA · 공통 추천 |
 
-### 래피드 「AI 머니노트」 판매 중 5종
+### 래피드 「AI 머니노트」 판매 중 6종
 | 상품 | 가격 | 링크 | 배치 |
 |---|---|---|---|
+| **2027 PSST 사업계획서 실전 가이드 엑셀 키트 (6호)** | **29,000원** | https://www.latpeed.com/products/mv6gS | **공통 추천 맨 위 · 탭 1~4 CTA(대표 카드)** |
 | N잡 부업 정산 & 마진계산 올인원 엑셀 템플릿 (3호) | 17,000원 | https://www.latpeed.com/products/BzIF7 | 탭 2 CTA · 공통 추천 |
 | 복붙해서 바로 쓰는 AI 프롬프트 실전 팩 100선 (2호) | 19,000원 | https://www.latpeed.com/products/7Svqd | 탭 3 CTA · 공통 추천 |
 | AI OGQ 이모티콘 제작부터 심사 통과 실전 가이드 (1호) | 15,000원 | https://www.latpeed.com/products/JbeM_ | 공통 「더 보기」 |
@@ -146,6 +148,7 @@ PYTHONPATH=/workspace/.pylib python3 tests/e2e.py
 - 대가성 문구(각 CTA 하단 + 공통 추천 + 푸터): `이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`
 - 쿠팡 링크에는 새 창 `target="_blank" rel="noopener nofollow sponsored"`를 붙였습니다. **임의의 쿠팡 링크를 새로 만들지 마세요** — 새 링크가 필요하면 쿠팡 파트너스에서 정식 발급받아 `index.html`에 넣고 `tests/e2e.py`의 `COUPANG_OK`에 추가해야 E2E가 통과합니다.
 - 무료 계산기 크로스 프로모션: `https://foreverha13-hub.github.io/salary-tax-calc/` · `https://foreverha13-hub.github.io/pokemon-card-price-Public-/`
+- **6호 키트 참고**: 크몽 `#983895`는 심사 후 판매 예정 — 승인되면 `KMONG_OK`에 추가하고 크몽 병행 CTA를 넣습니다(현재는 래피드 `mv6gS`만 판매 중).
 
 ### 추후 수익화 확장 자리 (지금은 광고 스크립트 넣지 않음)
 `index.html`에서 대괄호 주석 `<!-- [수익화 확장 · …] -->`로 찾을 수 있습니다.
@@ -157,10 +160,9 @@ PYTHONPATH=/workspace/.pylib python3 tests/e2e.py
    - 광고 단위 자리 — `<!-- [수익화 확장 · Google AdSense] -->`: **결과 아래 공통 추천(`.monetize`) 섹션 바로 위**. 그 자리에
      `<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-…" data-ad-slot="…" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>` 삽입.
    - AdSense 심사 중에는 광고 코드를 넣지 않은 현재 상태(깨짐·경고 없음)를 유지하고, 승인 후 배치하세요. 승인 후에는 `tests/e2e.py`의 “광고 스크립트 없음 · 외부 요청 0건” 검사를 광고 도메인 허용으로 조정하세요.
-2. **6호 디지털 키트 「2027 PSST 사업계획서 실전 가이드 + 프롬프트·자금엑셀 올인원 키트」 (기획안: `work/business-plan-kit/product_plan.md`)**
-   - 상품을 만든 뒤 `<!-- [수익화 확장 · 새 디지털 키트] -->` 주석 위치인 공통 추천 `.promo-list` 맨 위에 `<li><a class="promo-link" href="<실제 판매 URL>">…</a></li>`를 추가합니다.
-   - 각 탭 하단 `.tab-cta`의 `.cta-card` href·제목·가격을 새 상품으로 바꾸면 탭별 CTA도 함께 갱신됩니다.
-   - 실제 판매 중인 링크만 사용하고, 링크를 바꾸면 `tests/e2e.py`의 `KMONG_OK`·`LATPEED_OK`도 함께 갱신하세요.
+2. **6호 디지털 키트 「2027 PSST 사업계획서 실전 가이드 엑셀 키트」 — 반영 완료(2026-12-24)**
+   - 래피드 `https://www.latpeed.com/products/mv6gS`(29,000원)를 공통 추천 `.promo-list` 맨 위와 탭 1~4 `.tab-cta`의 대표 카드(`.cta-feature`)에 넣었습니다.
+   - 크몽 `#983895` 승인 후에는 `KMONG_OK`에 추가하고 크몽 링크를 병행 배치합니다.
 3. **기타 확장 자리** — 각 탭 결과 영역 아래 `.tab-cta`. 콘텐츠 제휴를 넣을 경우 사실과 다른 표현 금지.
 
 ## 폴더 구조
