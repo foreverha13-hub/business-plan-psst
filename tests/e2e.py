@@ -567,7 +567,7 @@ def main():
         check("대가성 문구가 하단 추천·푸터에도 표시", disc_all >= 3, disc_all)
         check("광고 스크립트(adsense 등) 없음", page.evaluate("() => !document.querySelector('script[src*=\"ads\"], ins.adsbygoogle')"))
         check("AdSense 확장 자리 주석(HTML 소스) 있음", "[수익화 확장 · Google AdSense]" in page.content())
-        check("외부 스크립트·링크·이미지 0개", page.evaluate("() => document.querySelectorAll('script[src^=\"http\"], link[href^=\"http\"], img[src^=\"http\"]').length") == 0)
+        check("외부 스크립트·링크·이미지 0개", page.evaluate("() => Array.from(document.querySelectorAll('script[src^=\"http\"], link[href^=\"http\"], img[src^=\"http\"]')).filter(e => !(e.tagName === 'LINK' && e.rel === 'canonical')).length") == 0)
         for tab in ("1", "2", "3", "4"):
             page.click("#tab-" + tab)
             page.wait_for_timeout(120)

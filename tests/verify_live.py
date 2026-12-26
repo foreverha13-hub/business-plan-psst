@@ -140,7 +140,7 @@ def check_links(page, label):
     check(f"[{label}] 6호 카드 금지·과장 표현 0건",
           not any(w in six_texts for w in ("합격 보장", "100%", "최고", "유일", "완벽", "무조건")), six_texts[:200])
     check(f"[{label}] 외부 스크립트·스타일·이미지 0개",
-          page.evaluate("() => document.querySelectorAll('script[src^=\"http\"], link[href^=\"http\"], img[src^=\"http\"]').length") == 0)
+          page.evaluate("() => Array.from(document.querySelectorAll('script[src^=\"http\"], link[href^=\"http\"], img[src^=\"http\"]')).filter(e => !(e.tagName === 'LINK' && e.rel === 'canonical')).length") == 0)
     disc_all = page.evaluate(
         "(t) => Array.from(document.querySelectorAll('.disclosure, .site-foot')).filter(e => e.innerText.includes(t)).length",
         DISCLOSURE,

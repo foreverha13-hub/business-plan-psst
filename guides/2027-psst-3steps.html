@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0E2350">
+<title>2027 정부지원사업 PSST 사업계획서 3단계 초안 작성 가이드</title>
+<meta name="description" content="2027 정부지원사업 사업계획서를 PSST 8개 질문으로 초안 쓰기, 자금·손익분기점(BEP) 숫자 검증, AI 프롬프트로 다듬기까지 3단계로 정리한 가이드. 기준일 2026-12-26.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://foreverha13-hub.github.io/business-plan-psst/guides/2027-psst-3steps.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2027 정부지원사업 PSST 사업계획서 3단계 초안 작성 가이드">
+<meta property="og:description" content="PSST 8개 질문으로 초안 → 자금·BEP 검증 → AI 프롬프트 9종으로 다듬기. 2026년 공고 기준 참고 범위와 계산식까지 정리.">
+<meta property="og:url" content="https://foreverha13-hub.github.io/business-plan-psst/guides/2027-psst-3steps.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="2027 PSST 사업계획서 작성기">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 정부지원사업 PSST 사업계획서 3단계 초안 작성 가이드">
+<meta name="twitter:description" content="PSST 8개 질문으로 초안 → 자금·BEP 검증 → AI 프롬프트로 다듬기. 기준일 2026-12-26.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2350'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EPS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "2027 정부지원사업 PSST 사업계획서 3단계 초안 작성 가이드",
+      "description": "2027 정부지원사업 사업계획서를 PSST 8개 질문으로 초안 쓰기, 자금·손익분기점(BEP) 숫자 검증, AI 프롬프트로 다듬기까지 3단계로 정리한 가이드.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "mainEntityOfPage": "https://foreverha13-hub.github.io/business-plan-psst/guides/2027-psst-3steps.html",
+      "author": { "@type": "Organization", "name": "2027 PSST 사업계획서 작성기" },
+      "publisher": { "@type": "Organization", "name": "2027 PSST 사업계획서 작성기" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "2027 PSST 사업계획서 작성기", "item": "https://foreverha13-hub.github.io/business-plan-psst/" },
+        { "@type": "ListItem", "position": 2, "name": "PSST 사업계획서 3단계 초안 작성 가이드", "item": "https://foreverha13-hub.github.io/business-plan-psst/guides/2027-psst-3steps.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "PSST는 무슨 뜻인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PSST는 업계에서 부르는 약칭으로, Problem(문제 인식) · Solution(실현 가능성) · Scale-up(성장전략) · Team(팀 구성)의 앞글자입니다. 공식 양식에는 항목명만 적혀 있으며, 지원 사업마다 전용 양식이 따로 있으니 공고에 첨부된 양식을 쓰세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "예비창업패키지 자부담은 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 공고 기준 예비창업패키지는 사업화 자금 평균 4,000만 원(1단계 2,000만 원 + 중간평가 후 50% 내외 추가), 총사업비 = 정부지원 100%로 자기부담이 없습니다. 2027년 공고는 아직 발표 전이므로 새 공고문을 확인해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "초기창업패키지 자부담 비율은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 공고 기준 초기창업패키지(일반형)는 자기부담이 총사업비의 10%(특별지원)~30%(지방우대 비해당) 이상이고, 그중 현금 10% 이상이어야 합니다. 공고 예시로 정부지원 1억 원·자부담 30%이면 총사업비 142,860천 원(현금 14,290천 원 + 현물 28,570천 원)입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 프롬프트로 쓴 내용을 그대로 내도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 프롬프트에는 지어내지 말고 [확인 필요]로 표시하라고 적혀 있지만, AI가 쓴 통계·인터뷰·경쟁사 정보는 직접 확인한 뒤 반영해야 합니다. 시장 규모·매출·BEP·회수 기간은 입력한 가정으로 계산한 참고값입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="g-head">
+  <div class="g-wrap g-head-inner">
+    <a class="g-brand" href="../">📈 2027 PSST 사업계획서 작성기</a>
+    <nav class="g-nav" aria-label="가이드 글">
+      <a href="./2027-psst-3steps.html" aria-current="page">PSST 3단계 초안</a>
+      <a href="./startup-bep-budget.html">창업 자금·BEP 체크리스트</a>
+      <a href="../">무료 작성기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="g-wrap g-main">
+<article class="g-article">
+  <p class="g-eyebrow">가이드 · 기준일 2026-12-26</p>
+  <h1>2027 정부지원사업 PSST 사업계획서 3단계 초안 작성 가이드</h1>
+  <p class="g-lead">예비창업패키지·초기창업패키지·소상공인 지원사업 사업계획서는 항목이 정해져 있어요. ① PSST 8개 질문에 답해 뼈대 잡기 ② 자금·손익분기점(BEP)을 숫자로 검증하기 ③ 맞춤 AI 프롬프트로 다듬어 A4·PDF로 내보내기 — 3단계로 정리했습니다.</p>
+  <ul class="g-chips">
+    <li>기준일 2026.12.26</li>
+    <li>2026년 공고 기준 참고</li>
+    <li>2027년 공고 전</li>
+    <li>참고용 · 합격 보장 아님</li>
+  </ul>
+
+  <div class="g-box">
+    <p><b>한 줄 요약</b> — PSST는 <b>문제 인식(P) · 실현 가능성(S) · 성장전략(S) · 팀 구성(T)</b> 4항목입니다. 질문 8개에 80자 이상씩 답하면 초안이 되고, 자금·BEP 계산기로 숫자가 맞는지 확인한 뒤, AI 프롬프트 9종으로 문장을 다듬습니다. 2027년 공고문이 나오면 양식·자부담 비율은 반드시 공고문을 따르세요.</p>
+  </div>
+
+  <h2>먼저 — PSST 4항목과 지원사업별 참고 범위</h2>
+  <p>‘PSST’는 업계 약칭이에요. 공식 양식에는 항목명만 있어요: <b>1. 문제 인식(Problem) · 2. 실현 가능성(Solution) · 3. 성장전략(Scale-up) · 4. 팀 구성(Team)</b>. 지원 사업마다 전용 양식이 따로 있으니 공고에 첨부된 양식을 쓰세요.</p>
+  <table class="g-table stack">
+    <thead>
+      <tr><th>지원사업</th><th>2026년 공고 기준 참고 범위</th><th>계산기 예시 기본값</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="지원사업">예비창업패키지</td>
+        <td data-label="2026년 공고 기준 참고 범위">예비창업자 대상 · 사업화 자금 평균 0.4억 원(1단계 2,000만 원 + 중간평가 후 50% 내외 추가) · 총사업비 = 정부지원 100%·자기부담 없음 · 협약 8개월 이내(6월~다음 해 1월)</td>
+        <td data-label="계산기 예시 기본값">자부담 0% · 현금 0%</td>
+      </tr>
+      <tr>
+        <td data-label="지원사업">초기창업패키지(일반형)</td>
+        <td data-label="2026년 공고 기준 참고 범위">창업 3년 이내 · 최대 1억 원·평균 5,000만 원 · 자기부담 총사업비의 10%(특별지원)~30%(지방우대 비해당) 이상, 현금 10% 이상 · 공고 예시: 정부지원 1억·자부담 30% → 총사업비 142,860천 원(현금 14,290천 원 + 현물 28,570천 원)</td>
+        <td data-label="계산기 예시 기본값">자부담 30% · 현금 10%</td>
+      </tr>
+      <tr>
+        <td data-label="지원사업">소상공인·지역 지원사업</td>
+        <td data-label="2026년 공고 기준 참고 범위">사업마다 다름. 예: 혁신소상공인 창업지원 사업화자금 최대 4,000만 원, 소상공인 투자연계(LIPSⅡ) 정부 70% 이하 + 자기부담 30% 이상(현금 10% 이상·현물 20% 이하), 소공인 스마트제조 국비 70%·자부담 30%</td>
+        <td data-label="계산기 예시 기본값">자부담 30% · 현금 10% (예시)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="g-small">출처: 중소벤처기업부 2026 예비창업패키지 모집 공고(제2026-207호·제2026-143호)·창업진흥원 사업안내, 중기부 공고 제2026-38호·「중소기업창업 지원사업 통합관리지침」, 「2026년도 중소벤처기업 지원사업」·2026 소상공인 투자연계(LIPS) 공고. <b>2027년 공고는 아직 발표 전</b>이며 예비창업패키지 사업 통합·개편 보도가 있어 새 공고문 확인이 꼭 필요해요.</p>
+
+  <h2>1단계 — 질문 8개에 답해 P·S·S·T 초안 만들기</h2>
+  <p>칸마다 질문형 라벨과 짧은 예시가 있어요. 한 칸에 <b>80자 이상</b>을 권하고, 고객의 말·인터뷰 날짜·숫자처럼 확인할 수 있는 근거를 넣으세요. 업종별 완성 예시(동네 카페·AI/SaaS·이커머스) 3종으로 흐름을 먼저 볼 수 있습니다.</p>
+  <table class="g-table stack">
+    <thead>
+      <tr><th>항목</th><th>질문</th><th>쓸 때 포인트</th></tr>
+    </thead>
+    <tbody>
+      <tr><td data-label="항목">P 문제 인식</td><td data-label="질문">Q1. 누가, 어떤 상황에서 얼마나 불편한가요?</td><td data-label="쓸 때 포인트">고객의 하소연을 그대로. 인터뷰 인원·시기·응답 수를 적기</td></tr>
+      <tr><td data-label="항목">P 문제 인식</td><td data-label="질문">Q2. 왜 지금 이 아이템이 필요한가요?</td><td data-label="쓸 때 포인트">확인할 수 있는 근거와 함께. 통계는 출처·연도를 적고 모르면 ‘보완 예정’으로</td></tr>
+      <tr><td data-label="항목">S 실현 가능성</td><td data-label="질문">Q3. 어떻게 만들고 출시할 건가요?</td><td data-label="쓸 때 포인트">협약 기간(보통 8개월 이내) 안에 할 일을 순서·시기로</td></tr>
+      <tr><td data-label="항목">S 실현 가능성</td><td data-label="질문">Q4. 다른 것과 뭐가 다른가요?</td><td data-label="쓸 때 포인트">경쟁 제품·기존 방식보다 나은 점을 비교 대상과 함께</td></tr>
+      <tr><td data-label="항목">S 실현 가능성</td><td data-label="질문">Q5. 어떻게 돈을 버나요?</td><td data-label="쓸 때 포인트">누가·얼마에·언제마다 내는지(객단가·판매량)</td></tr>
+      <tr><td data-label="항목">S 성장전략</td><td data-label="질문">Q6. 어떻게 더 키울 건가요?</td><td data-label="쓸 때 포인트">판로·마케팅·투자·사회적 가치를 시간 순서로</td></tr>
+      <tr><td data-label="항목">T 팀 구성</td><td data-label="질문">Q7. 대표(나)는 무엇을 잘하나요?</td><td data-label="쓸 때 포인트">경력·기술·경험·교육 이수. 확인 가능한 사실만</td></tr>
+      <tr><td data-label="항목">T 팀 구성</td><td data-label="질문">Q8. 함께할 팀원·협력사가 있나요?</td><td data-label="쓸 때 포인트">없으면 채용·협력 계획이라도. 3개월 차 채용 예정처럼 시기와 역할</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2단계 — 자금·손익분기점(BEP)을 숫자로 검증하기</h2>
+  <p>사업계획서의 숫자는 서로 맞아야 해요. 계산기의 자금·손익(BEP) 계산기와 같은 식입니다.</p>
+  <ul>
+    <li><b>총 사업비</b> = 정부지원금 + 자부담 현금 + 자부담 현물</li>
+    <li><b>자부담 비율</b> = (현금 + 현물) ÷ 총 사업비 · <b>현금 비율</b> = 현금 ÷ 총 사업비</li>
+    <li><b>최소 총사업비</b> = 정부지원금 ÷ (1 − 자부담 비율), <b>만원 단위 올림</b> — 공고 예시: 1억 ÷ 0.7 = 142,857,143 → 142,860,000원, 최소 현금 14,290,000원</li>
+    <li><b>세부 집행 합계</b> = 인건비 + 개발·외주 + 마케팅 + 재료비 → 총 사업비와 다르면 ‘합계 불일치’ 경고와 차이 금액 표시</li>
+    <li><b>공헌이익</b> = 객단가 − 건당 변동비 · <b>월 영업이익</b> = 월 매출 − 월 변동비 − 월 고정비</li>
+    <li><b>BEP 판매량</b> = ⌈월 고정비 ÷ 건당 공헌이익⌉ · <b>BEP 매출</b> = 반올림(고정비 × 객단가 ÷ 공헌이익)</li>
+    <li><b>자금 회수 개월</b> = ⌈(자부담 현금 + 기타 초기비용) ÷ 월 영업이익⌉</li>
+  </ul>
+  <h3>예시 — 동네 카페 샘플(계산기 기본값)</h3>
+  <ul>
+    <li>정부지원금 2,000만 + 자부담 현금 600만 + 자부담 현물 400만 = <b>총 사업비 3,000만 원</b>, 자부담 비율 <b>33.3%</b>(현금 20%)</li>
+    <li>객단가 6,500원 − 건당 변동비 2,100원 = 공헌이익 4,400원</li>
+    <li>월 고정비 380만 원 → <b>BEP 864건</b>(3,800,000 ÷ 4,400 = 863.6 → 올림)</li>
+    <li>월 판매 1,600건 → 월 매출 1,040만 원, 월 영업이익 324만 원</li>
+    <li>자부담 현금 600만 원 ÷ 월 영업이익 324만 원 = 1.85 → <b>회수 2개월</b></li>
+  </ul>
+  <p class="g-small">변동비가 객단가보다 크거나 같으면 ‘공헌이익 0원·적자 구조’로 BEP를 계산할 수 없다고 경고하고, 월 영업이익이 0원 이하면 ‘회수 불가’로 표시합니다. 숫자를 바꿔 내 사업 가정으로 다시 계산해 보세요.</p>
+
+  <h2>3단계 — AI 프롬프트로 다듬고 A4·PDF로 내보내기</h2>
+  <p>1·2단계에서 넣은 사업명·PSST 초안·예산·BEP 수치가 자동으로 들어간 <b>프롬프트 9종</b>을 만들 수 있어요. 복사해서 쓰고 있는 AI 챗에 붙여넣기만 하면 됩니다(외부 AI API 호출 없음·0원).</p>
+  <ol>
+    <li>P 고도화</li>
+    <li>S 개발 계획</li>
+    <li>S 차별성·집행계획</li>
+    <li>S 수익모델·시장 진입</li>
+    <li>S 로드맵·투자·사회적 가치</li>
+    <li>T 팀 구성</li>
+    <li>1분 피칭 스크립트</li>
+    <li>예상 질의응답 10개</li>
+    <li>전체 심사위원 종합 첨삭</li>
+  </ol>
+  <p>프롬프트에는 “심사위원 역할 · 내 사업 요약 · 현재 초안 · 심사 포인트 · 요청 · 지어내지 말고 [확인 필요] · 과장/합격 보장 금지 · 출력 형식”이 포함됩니다. AI가 쓴 통계·인터뷰·경쟁사 정보는 <b>직접 확인한 뒤</b> 반영하세요. 다듬은 글은 A4 미리보기로 확인하고 <b>PDF로 인쇄·저장</b>하거나 <b>마크다운(.md) 복사·다운로드</b>할 수 있습니다.</p>
+
+  <div class="g-box warn">
+    <p>이 글은 <b>참고용 정보</b>입니다. 중소벤처기업부·K-Startup·창업진흥원·소상공인시장진흥공단과 무관한 개인 제작 도구이며, 작성된 초안과 추정 수치(시장 규모·매출·BEP·회수 기간·자부담 비율)는 입력한 가정으로 계산한 참고값입니다. 실제 공고별 양식·지원 한도·자부담 비율·비목 기준은 반드시 해당 연도 공식 공고문을 확인하세요. 합격을 보장하지 않습니다.</p>
+  </div>
+
+  <section class="g-cta" aria-label="무료 작성기와 참고 키트">
+    <a class="g-cta-card primary" href="../">
+      <span class="g-cta-kicker">무료 · 설치 없음 · 입력값은 내 브라우저에만 저장</span>
+      <b>📈 2027 PSST 사업계획서 작성기 열기 →</b>
+      <span class="g-cta-sub">질문에 답하듯 초안 작성 → 자금·BEP 계산 → AI 프롬프트 9종 → A4 미리보기·PDF·마크다운</span>
+    </a>
+    <a class="g-cta-card" href="https://www.latpeed.com/products/mv6gS" target="_blank" rel="noopener">
+      <span class="g-cta-kicker">래피드 · 참고용 유료 키트 29,000원</span>
+      <b>📘 2027 PSST 사업계획서 실전 가이드 엑셀 키트 →</b>
+      <span class="g-cta-sub">가이드 PDF 55쪽 + 프롬프트 30종 + 엑셀 6시트 + 체크리스트 2종</span>
+    </a>
+    <p class="g-small">키트는 작성 참고용 자료이며 합격·지원금 지급을 보장하지 않습니다. 지원 여부는 공식 공고문과 심사 결과에 따릅니다.</p>
+  </section>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="g-faq">
+    <details>
+      <summary>PSST는 무슨 뜻인가요?</summary>
+      <p>PSST는 업계에서 부르는 약칭으로, Problem(문제 인식) · Solution(실현 가능성) · Scale-up(성장전략) · Team(팀 구성)의 앞글자입니다. 공식 양식에는 항목명만 적혀 있으며, 지원 사업마다 전용 양식이 따로 있으니 공고에 첨부된 양식을 쓰세요.</p>
+    </details>
+    <details>
+      <summary>예비창업패키지 자부담은 있나요?</summary>
+      <p>2026년 공고 기준 예비창업패키지는 사업화 자금 평균 4,000만 원(1단계 2,000만 원 + 중간평가 후 50% 내외 추가), 총사업비 = 정부지원 100%로 자기부담이 없습니다. 2027년 공고는 아직 발표 전이므로 새 공고문을 확인해야 합니다.</p>
+    </details>
+    <details>
+      <summary>초기창업패키지 자부담 비율은 얼마인가요?</summary>
+      <p>2026년 공고 기준 초기창업패키지(일반형)는 자기부담이 총사업비의 10%(특별지원)~30%(지방우대 비해당) 이상이고, 그중 현금 10% 이상이어야 합니다. 공고 예시로 정부지원 1억 원·자부담 30%이면 총사업비 142,860천 원(현금 14,290천 원 + 현물 28,570천 원)입니다.</p>
+    </details>
+    <details>
+      <summary>AI 프롬프트로 쓴 내용을 그대로 내도 되나요?</summary>
+      <p>아니요. 프롬프트에는 지어내지 말고 [확인 필요]로 표시하라고 적혀 있지만, AI가 쓴 통계·인터뷰·경쟁사 정보는 직접 확인한 뒤 반영해야 합니다. 시장 규모·매출·BEP·회수 기간은 입력한 가정으로 계산한 참고값입니다.</p>
+    </details>
+  </div>
+
+  <p class="g-small">자료 기준: 중소벤처기업부 공고 제2026-207호·제2026-143호·제2026-38호, 창업진흥원 사업안내, 「중소기업창업 지원사업 통합관리지침」, 「2026년도 중소벤처기업 지원사업」, 2026 소상공인 투자연계(LIPS) 공고 — 2026-12-23 확인. 공식 공고는 <a href="https://www.mss.go.kr/" target="_blank" rel="noopener">중소벤처기업부</a>·<a href="https://www.k-startup.go.kr/" target="_blank" rel="noopener">K-Startup</a>에서 확인하세요.</p>
+  <a class="g-back" href="../">← 무료 작성기로 돌아가기</a>
+</article>
+
+<nav class="g-more" aria-label="다른 가이드와 무료 도구">
+  <h2>📚 다른 가이드 글</h2>
+  <ul>
+    <li><a href="./startup-bep-budget.html">초기 창업 자금 계획·손익분기점(BEP) 계산 실전 체크리스트</a></li>
+  </ul>
+  <h2>🔗 함께 쓰면 좋은 무료 도구</h2>
+  <ul>
+    <li><a href="https://foreverha13-hub.github.io/salary-tax-calc/" target="_blank" rel="noopener">💸 연말정산·2027 실수령액·카드 황금비율 계산기</a></li>
+    <li><a href="https://foreverha13-hub.github.io/baby-benefit-2027/" target="_blank" rel="noopener">👶 2027 출산·육아 지원금 계산기</a></li>
+    <li><a href="https://foreverha13-hub.github.io/seasonal-table/" target="_blank" rel="noopener">🍽️ 건강·제철 밥상 — 7일 제철 집밥 식단표</a></li>
+    <li><a href="https://foreverha13-hub.github.io/pokemon-card-price-Public-/" target="_blank" rel="noopener">🃏 포켓몬 카드 시세 도감</a></li>
+  </ul>
+</nav>
+</main>
+
+<footer class="g-foot">
+  <div class="g-wrap">
+    <p><b>비공식 · 참고용 정보</b> — 중소벤처기업부·K-Startup 공식 서비스가 아니며, 작성된 초안과 추정 수치는 참고용입니다. 실제 공고별 양식·자부담 비율은 반드시 해당 연도 공식 공고문을 확인하세요.</p>
+    <p>입력값은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. · <a href="../">무료 작성기</a></p>
+  </div>
+</footer>
+</body>
+</html>
