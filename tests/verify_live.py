@@ -27,6 +27,8 @@ KMONG_OK = {
     "https://kmong.com/gig/935202",
     "https://kmong.com/gig/936313",
     "https://kmong.com/gig/938053",
+    "https://kmong.com/gig/963440",
+    "https://kmong.com/gig/984032",
 }
 LATPEED_OK = {
     "https://www.latpeed.com/products/BzIF7",

@@ -31,6 +31,8 @@ KMONG_OK = {
     "https://kmong.com/gig/935202",
     "https://kmong.com/gig/936313",
     "https://kmong.com/gig/938053",
+    "https://kmong.com/gig/963440",
+    "https://kmong.com/gig/984032",
 }
 LATPEED_OK = {
     "https://www.latpeed.com/products/BzIF7",
@@ -547,7 +549,7 @@ def main():
         check("쿠팡 파트너스 링크 %d개 모두 검증된 정식 링크" % len(coupang), len(coupang) >= 4 and all(l["href"] in COUPANG_OK for l in coupang), [l["href"] for l in coupang])
         check("쿠팡 링크 rel에 sponsored·noopener 포함", all("sponsored" in l["rel"] and "noopener" in l["rel"] for l in coupang), [l["rel"] for l in coupang])
         check("래피드 링크 %d개 모두 판매 중 상품 링크" % len(latpeed), len(latpeed) >= 5 and all(l["href"] in LATPEED_OK for l in latpeed), [l["href"] for l in latpeed])
-        check("크몽 링크 %d개 모두 판매 중 상품 링크(#935202·#936313·#938053)" % len(kmong), len(kmong) >= 3 and all(l["href"] in KMONG_OK for l in kmong), [l["href"] for l in kmong])
+        check("크몽 링크 %d개 모두 판매 중 상품 링크(#935202·#936313·#938053·#963440·#984032)" % len(kmong), len(kmong) >= 5 and all(l["href"] in KMONG_OK for l in kmong), [l["href"] for l in kmong])
         check("외부 상품 링크 모두 새 창(target=_blank)", all(l["target"] == "_blank" for l in coupang + latpeed + kmong))
         check("무료 계산기 크로스 프로모션 링크 2종", CROSS_OK.issubset({l["href"] for l in cross}), sorted({l["href"] for l in cross}))
         check("검증 목록 밖의 임의 외부 링크 없음", len(other_ext) == 0, other_ext[:4])
