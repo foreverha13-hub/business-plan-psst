@@ -32,6 +32,7 @@ KMONG_OK = {
     "https://kmong.com/gig/936313",
     "https://kmong.com/gig/938053",
     "https://kmong.com/gig/963440",
+    "https://kmong.com/gig/983895",
     "https://kmong.com/gig/984032",
 }
 LATPEED_OK = {
@@ -549,7 +550,7 @@ def main():
         check("쿠팡 파트너스 링크 %d개 모두 검증된 정식 링크" % len(coupang), len(coupang) >= 4 and all(l["href"] in COUPANG_OK for l in coupang), [l["href"] for l in coupang])
         check("쿠팡 링크 rel에 sponsored·noopener 포함", all("sponsored" in l["rel"] and "noopener" in l["rel"] for l in coupang), [l["rel"] for l in coupang])
         check("래피드 링크 %d개 모두 판매 중 상품 링크" % len(latpeed), len(latpeed) >= 5 and all(l["href"] in LATPEED_OK for l in latpeed), [l["href"] for l in latpeed])
-        check("크몽 링크 %d개 모두 판매 중 상품 링크(#935202·#936313·#938053·#963440·#984032)" % len(kmong), len(kmong) >= 5 and all(l["href"] in KMONG_OK for l in kmong), [l["href"] for l in kmong])
+        check("크몽 링크 %d개 모두 판매 중 상품 링크(#935202·#936313·#938053·#963440·#983895·#984032)" % len(kmong), len(kmong) >= 6 and all(l["href"] in KMONG_OK for l in kmong), [l["href"] for l in kmong])
         check("외부 상품 링크 모두 새 창(target=_blank)", all(l["target"] == "_blank" for l in coupang + latpeed + kmong))
         check("무료 계산기 크로스 프로모션 링크 2종", CROSS_OK.issubset({l["href"] for l in cross}), sorted({l["href"] for l in cross}))
         check("검증 목록 밖의 임의 외부 링크 없음", len(other_ext) == 0, other_ext[:4])
@@ -559,6 +560,10 @@ def main():
         promo_top_txt = page.inner_text(".monetize .promo-list li:first-child")
         check("공통 추천 6호 카드 문구: 29,000원 · PDF 55쪽 · 프롬프트 30종 · 엑셀 6시트 · 체크리스트 2종",
               all(t in promo_top_txt for t in ("29,000원", "55쪽", "프롬프트 30종", "엑셀 6시트", "체크리스트 2종")), promo_top_txt)
+        SIX_KMONG = "https://kmong.com/gig/983895"
+        promo_kmong = page.evaluate("""(u) => { const a = document.querySelector('.monetize .promo-list a.promo-link[href="' + u + '"]'); return a ? a.innerText : ''; }""", SIX_KMONG)
+        check("공통 추천에 6호 키트 크몽 병행 링크(#983895 · 29,000원)",
+              "2027 PSST 사업계획서 실전 가이드 엑셀 키트" in promo_kmong and "29,000원" in promo_kmong and "크몽" in promo_kmong, promo_kmong[:120])
         six_texts = page.evaluate("""(u) => Array.from(document.querySelectorAll('a[href="' + u + '"]')).map(a => a.innerText).join(' ')""", SIX_URL)
         check("6호 카드 문구에 금지·과장 표현 0건(합격 보장·100%·최고·유일·완벽·무조건)",
               not any(w in six_texts for w in ("합격 보장", "100%", "최고", "유일", "완벽", "무조건")), six_texts[:200])
@@ -582,6 +587,15 @@ def main():
                   feat.count() == 1 and feat.get_attribute("href") == SIX_URL and feat.get_attribute("target") == "_blank"
                   and "2027 PSST 사업계획서 실전 가이드 엑셀 키트" in feat.inner_text() and "29,000원" in feat.inner_text(),
                   feat.inner_text() if feat.count() else None)
+            par = page.locator("#panel-%s .tab-cta a.cta-parallel" % tab)
+            check("탭 %s 하단 6호 키트 크몽 병행 CTA → #983895 · 29,000원 · 새 창" % tab,
+                  par.count() == 1 and par.get_attribute("href") == SIX_KMONG and par.get_attribute("target") == "_blank"
+                  and "2027 PSST 사업계획서 실전 가이드 엑셀 키트" in par.inner_text() and "29,000원" in par.inner_text(),
+                  par.inner_text() if par.count() else None)
+            par_box = par.bounding_box() if par.count() == 1 else None
+            feat_box = feat.bounding_box() if feat.count() == 1 else None
+            check("탭 %s 6호 키트 크몽 병행 CTA가 카드 밖으로 넘치지 않음" % tab,
+                  par_box is not None and feat_box is not None and par_box["x"] >= 0 and par_box["x"] + par_box["width"] <= 390 + 1, par_box)
 
         check("콘솔 error 0건(모바일)", len(m_bucket["console"]) == 0, m_bucket["console"][:4])
         check("pageerror 0건(모바일)", len(m_bucket["pageerrors"]) == 0, m_bucket["pageerrors"][:4])

@@ -28,6 +28,7 @@ KMONG_OK = {
     "https://kmong.com/gig/936313",
     "https://kmong.com/gig/938053",
     "https://kmong.com/gig/963440",
+    "https://kmong.com/gig/983895",
     "https://kmong.com/gig/984032",
 }
 LATPEED_OK = {
@@ -127,7 +128,7 @@ def check_links(page, label):
           len(latpeed) >= 5 and all(l["href"] in LATPEED_OK and l["target"] == "_blank" for l in latpeed),
           [l["href"] for l in latpeed])
     check(f"[{label}] 크몽 링크 {len(kmong)}개 모두 판매 중 상품 링크 · 새 창",
-          len(kmong) >= 3 and all(l["href"] in KMONG_OK and l["target"] == "_blank" for l in kmong),
+          len(kmong) >= 6 and all(l["href"] in KMONG_OK and l["target"] == "_blank" for l in kmong),
           [l["href"] for l in kmong])
     check(f"[{label}] 무료 계산기 크로스 프로모션 링크 2종", CROSS_OK.issubset({l["href"] for l in cross}),
           sorted({l["href"] for l in cross}))
@@ -161,6 +162,11 @@ def check_links(page, label):
         check(f"[{label}] 탭 {tab} 6호 키트 대표 CTA 카드 → 래피드 mv6gS",
               feat.count() == 1 and feat.get_attribute("href") == SIX_URL and "2027 PSST 사업계획서 실전 가이드 엑셀 키트" in feat.inner_text(),
               feat.inner_text()[:80] if feat.count() else None)
+        par = page.locator(f"#panel-{tab} .tab-cta a.cta-parallel:visible")
+        check(f"[{label}] 탭 {tab} 6호 키트 크몽 병행 CTA → #983895 · 29,000원",
+              par.count() == 1 and par.get_attribute("href") == "https://kmong.com/gig/983895" and par.get_attribute("target") == "_blank"
+              and "2027 PSST 사업계획서 실전 가이드 엑셀 키트" in par.inner_text() and "29,000원" in par.inner_text(),
+              par.inner_text()[:80] if par.count() else None)
     page.click("#tab-1")
     page.wait_for_timeout(200)
 
